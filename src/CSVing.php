@@ -1,6 +1,6 @@
 <?php
 
-class CSVConfig
+class CSVing
 {
     private CSVExporter $exporter;
     private CSVReader $reader;
@@ -8,7 +8,8 @@ class CSVConfig
     private CSVTransformer $transformer;
     private CSVValidator $validator;
 
-    public function __construct() {
+    public function __construct()
+    {
         $this->exporter = new CSVExporter();
         $this->reader = new CSVReader();
         $this->reporter = new CSVReporter();
@@ -16,7 +17,17 @@ class CSVConfig
         $this->validator = new CSVValidator();
     }
 
-    public function process(CSVConfig $config, string $caminhoCSV) : void {
+    public function process(CSVConfig $config, string $caminhoCSV): void
+    {
+
+        $dados = $this->reader->lerCSV($config, $caminhoCSV);
+
+        $erros = $this->validator->validarCSV($config, $dados);
+
+        $resultado = $this->transformer->transformarCSV($config, $erros, $dados);
+
+        $this->exporter->exportarCSV($config, $resultado['dados']);
+
+        $this->reporter->gerarRelatorio($config, $resultado['erros']);
     }
 }
-
