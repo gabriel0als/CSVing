@@ -26,8 +26,6 @@ $csving = new CSVing();
 $csving->process($config, 'entrada.csv');   // lança Exception se o arquivo não existir
 ```
 
-Há um exemplo completo em `exemplo/exemplo.php` (`php exemplo/exemplo.php`).
-
 ## Fluxo do `process()`
 
 ```
