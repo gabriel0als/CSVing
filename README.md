@@ -47,7 +47,7 @@ CSVReader  ->  CSVValidator  ->  CSVTransformer  ->  CSVExporter
 | `CSVing` | Classe principal; `process()` orquestra tudo |
 
 ## Tipos de coluna (`column_types`)
-`string`, `int` (ou `integer`), `float` (ponto decimal), `email`, `date` (formato `AAAA-MM-DD`).
+`string`, `int`, `float` (ponto decimal), `email`, `date` (formato `AAAA-MM-DD`).
 
 ## Problemas tratados
 
