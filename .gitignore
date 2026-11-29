@@ -1,0 +1,4 @@
+/vendor/
+composer.lock
+exemplo/clientes_corrigido.csv
+exemplo/relatorio.txt

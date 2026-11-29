@@ -1,0 +1,12 @@
+{
+    "name": "gabriel0als/csving",
+    "description": "Framework ETL simples para validar e corrigir arquivos CSV",
+    "type": "library",
+    "require": {
+        "php": ">=8.0",
+        "ext-mbstring": "*"
+    },
+    "autoload": {
+        "classmap": ["src/"]
+    }
+}
