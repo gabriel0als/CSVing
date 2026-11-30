@@ -1,5 +1,22 @@
 <?php
 
+/*
+ * Cada erro é um array assim:
+ *   [
+ *     'linha'         => 3,                  // número da linha no arquivo (cabeçalho = 1)
+ *     'coluna'        => 'idade',            // nome da coluna
+ *     'indice_coluna' => 1,                  // posição da coluna (0 = primeira)
+ *     'tipo'          => 'tipo_invalido',    // identifica o problema (ver lista abaixo)
+ *     'valor'         => 'abc',              // valor encontrado
+ *     'mensagem'      => 'Esperado int',     // texto para o relatório
+ *     'corrigido'     => false,              // o Transformer muda para true se conseguir corrigir
+ *     'valor_novo'    => null,               // o Transformer preenche com o valor corrigido
+ *   ]
+ *
+ * Tipos de erro: coluna_ausente, espacos_extras, linha_vazia,
+ *                numero_colunas, campo_vazio, tipo_invalido
+*/
+
 class CSVValidator
 {
     public function validarCSV(CSVConfig $config, array $dados): array
