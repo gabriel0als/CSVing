@@ -69,7 +69,6 @@ class CSVTransformer
 
         switch ($tipo) {
             case 'int':
-            case 'integer':
         
                 if (preg_match('/^(-?\d+)[.,]0+$/', $valor, $partes) === 1) {
                     $candidato = $partes[1];
