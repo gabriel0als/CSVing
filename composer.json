@@ -5,5 +5,8 @@
     "require": {
         "php": ">=8.0",
         "ext-mbstring": "*"
+    },
+    "autoload": {
+        "classmap": ["src/"]
     }
 }
