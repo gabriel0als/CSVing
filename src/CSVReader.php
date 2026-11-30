@@ -10,10 +10,6 @@ class CSVReader
 
         $arquivo = fopen($caminhoCSV, 'r');
 
-        if (fread($arquivo, 3) !== "\xEF\xBB\xBF") {
-            rewind($arquivo);
-        }
-
         $dados = [];
 
         while (($linha = fgetcsv($arquivo, 0, $config->getDelimiter(), $config->getEnclosure(), '')) !== false) {
